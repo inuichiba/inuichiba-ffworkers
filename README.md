@@ -7,6 +7,12 @@
 - `inuichiba-ffimages`  … `cloudflare Pages` 用画像ファイル
 - `inuichiba-ffscripts` … 上記向けの `CLIスクリプト群` の保管場所 
 
+**Supabase注意：**
+2026/10/30以降、public に新しいテーブルを作って Data API から使う場合は、明示的な GRANT が必要になります。
+既存テーブル users_ffprod / users_ffdev / users_ffprod_archived / users_prod は現時点でSecurity Advisorに重大エラーはありません。
+Cloudflare Workers凍結中のため、今すぐ対応しません。
+
+
 ---
 
 ## 📁 よく使うソースファイルのディレクトリ構成（src/ 以下）
@@ -194,4 +200,5 @@ kv_flag:ffprod:YYYY-MM-DD       KV日次フラグ                              3
 - 閾値を超えた場合：KV日時件数は80,000件/日、Supabase月次件数は90,000件/月になったら**Discord通知**されます
 - 各フラグには threshold という値が保存され、**Supabase は3ヶ月後、Cloudflare読み込みは 3日後**に自動削除されます
 - 再び利用可能になるのは、**Clopudflare読み込み: 翌朝9時 / Supabase: 月が変わってから**です。
+
 
